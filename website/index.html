@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Claire Nickell Individual & Relational Counseling P.L.L.C.</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Raleway:wght@200;300;400;600;700;800&family=Ballet&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0d1117;
+  --ink2:#1a2235;
+  --blue:#7eb8f7;
+  --blue-dim:rgba(126,184,247,0.12);
+  --blue-border:rgba(126,184,247,0.22);
+  --cream:#f7f4ef;
+  --cream2:#eeeae2;
+  --text-dark:#1c2b3a;
+  --muted:#64748b;
+  --white:#fff;
+  --radius:14px;
+  --max:1020px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Lora',Georgia,serif;background:var(--ink);color:#fff;-webkit-font-smoothing:antialiased}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:0 2rem;
+  transition:background 0.4s,border-color 0.4s;
+}
+nav.scrolled{
+  background:rgba(13,17,23,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:0.5px solid rgba(126,184,247,0.15);
+}
+.nav-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-brand{
+  font-family:'Ballet',cursive;color:var(--blue);
+  font-size:1.35rem;text-decoration:none;letter-spacing:0.01em;
+}
+.nav-links{display:flex;gap:0.25rem;list-style:none}
+.nav-links a{
+  color:rgba(255,255,255,0.6);text-decoration:none;
+  font-family:'Raleway',sans-serif;font-size:0.72rem;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.5rem 0.9rem;border-radius:40px;
+  transition:color 0.2s,background 0.2s;
+}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,0.07)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.hamburger span{display:block;width:22px;height:1.5px;background:rgba(255,255,255,0.75);border-radius:2px;transition:0.3s}
+.mobile-menu{
+  display:none;flex-direction:column;
+  background:rgba(13,17,23,0.97);
+  border-top:0.5px solid rgba(126,184,247,0.12);
+  position:fixed;top:68px;left:0;right:0;z-index:199;
+}
+.mobile-menu a{
+  color:rgba(255,255,255,0.75);text-decoration:none;
+  font-family:'Raleway',sans-serif;font-size:0.8rem;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:1.1rem 2rem;border-bottom:0.5px solid rgba(255,255,255,0.05);
+  transition:color 0.2s,background 0.2s;
+}
+.mobile-menu a:hover{color:#fff;background:rgba(126,184,247,0.06)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;text-align:center;padding:7rem 2rem 5rem;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:url('assets/img/home.jpg') center/cover no-repeat;
+}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(13,17,23,0.82) 0%,rgba(13,17,23,0.65) 60%,rgba(13,17,23,0.88) 100%);
+}
+.hero-content{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.hero-eyebrow{
+  font-family:'Raleway',sans-serif;font-size:0.68rem;font-weight:800;
+  letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:1.75rem;
+  display:flex;align-items:center;justify-content:center;gap:0.75rem;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:32px;height:0.5px;background:var(--blue);opacity:0.5}
+.hero-name{
+  font-family:'Ballet',cursive;
+  font-size:clamp(3.5rem,9vw,6.5rem);
+  color:#fff;line-height:0.95;margin-bottom:1rem;
+  text-shadow:0 2px 40px rgba(0,0,0,0.4);
+}
+.hero-title{
+  font-family:'Raleway',sans-serif;font-size:clamp(0.8rem,1.8vw,0.95rem);
+  font-weight:300;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.55);margin-bottom:3rem;
+}
+.hero-quote-wrap{
+  border-left:1.5px solid rgba(126,184,247,0.4);
+  padding:0.25rem 0 0.25rem 1.5rem;
+  text-align:left;margin:0 auto 3rem;max-width:460px;
+}
+.hero-quote{
+  font-style:italic;font-size:clamp(1rem,2.4vw,1.2rem);
+  color:rgba(255,255,255,0.82);line-height:1.75;
+}
+.hero-attr{
+  font-family:'Raleway',sans-serif;font-size:0.72rem;font-weight:600;
+  color:rgba(255,255,255,0.35);letter-spacing:0.1em;margin-top:0.6rem;
+}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-outline{
+  display:inline-block;text-decoration:none;
+  background:transparent;border:1px solid rgba(126,184,247,0.5);color:var(--blue);
+  font-family:'Raleway',sans-serif;font-size:0.72rem;font-weight:800;
+  letter-spacing:0.14em;text-transform:uppercase;
+  padding:0.9rem 2rem;border-radius:40px;
+  transition:background 0.25s,color 0.25s,border-color 0.25s;
+}
+.btn-outline:hover{background:var(--blue);color:var(--ink);border-color:var(--blue)}
+.btn-solid{
+  display:inline-block;text-decoration:none;
+  background:var(--blue);color:var(--ink);
+  font-family:'Raleway',sans-serif;font-size:0.72rem;font-weight:800;
+  letter-spacing:0.14em;text-transform:uppercase;
+  padding:0.9rem 2rem;border-radius:40px;
+  transition:opacity 0.2s;
+}
+.btn-solid:hover{opacity:0.85}
+@media(max-width:760px){.photo-badge{display:none}}
+.scroll-hint{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  color:rgba(255,255,255,0.25);font-family:'Raleway',sans-serif;
+  font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;z-index:1;
+}
+.scroll-line{width:0.5px;height:40px;background:linear-gradient(to bottom,rgba(126,184,247,0.5),transparent)}
+
+/* ── SHARED SECTION ── */
+section{padding:6rem 2rem}
+.container{max-width:var(--max);margin:0 auto}
+.eyebrow{
+  font-family:'Raleway',sans-serif;font-size:0.68rem;font-weight:800;
+  letter-spacing:0.2em;text-transform:uppercase;color:var(--blue);
+  margin-bottom:0.85rem;display:block;
+}
+.section-title{
+  font-family:'Raleway',sans-serif;font-weight:700;line-height:1.15;
+  font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:1.5rem;
+}
+
+/* ── INTRO STRIP ── */
+.intro-strip{
+  background:var(--cream);padding:3rem 2rem;
+  display:flex;justify-content:center;
+}
+.intro-strip-inner{
+  max-width:var(--max);width:100%;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;
+}
+.intro-stat{
+  text-align:center;padding:1.5rem 2rem;
+  border-right:0.5px solid var(--cream2);
+}
+.intro-stat:last-child{border-right:none}
+.intro-stat-num{
+  font-family:'Raleway',sans-serif;font-size:2.2rem;font-weight:200;
+  color:var(--text-dark);margin-bottom:0.25rem;
+}
+.intro-stat-label{
+  font-family:'Raleway',sans-serif;font-size:0.72rem;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);
+}
+
+/* ── ABOUT ── */
+#about{background:var(--cream);padding:6rem 2rem}
+.about-grid{display:grid;grid-template-columns:5fr 6fr;gap:5rem;align-items:start}
+.photo-frame{
+  position:relative;
+  border-radius:var(--radius);overflow:hidden;
+  aspect-ratio:4/5;
+  background:linear-gradient(135deg,#c8dff5,#9ec4eb);
+}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-badge{
+  position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;
+  background:rgba(13,17,23,0.88);backdrop-filter:blur(12px);
+  border:0.5px solid rgba(126,184,247,0.2);
+  border-radius:10px;padding:1rem 1.25rem;
+}
+.photo-badge-name{
+  font-family:'Raleway',sans-serif;font-size:0.95rem;font-weight:700;
+  color:#fff;margin-bottom:0.2rem;
+}
+.photo-badge-cred{
+  font-family:'Raleway',sans-serif;font-size:0.72rem;font-weight:400;
+  color:var(--blue);letter-spacing:0.04em;
+}
+.about-body .section-title{color:var(--text-dark)}
+.about-body .eyebrow{margin-bottom:0.5rem}
+.about-body p{
+  color:#3d5066;line-height:1.9;font-size:0.97rem;margin-bottom:1.25rem;
+}
+.modalities-label{
+  font-family:'Raleway',sans-serif;font-size:0.68rem;font-weight:800;
+  letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);
+  margin:2rem 0 0.75rem;display:block;
+}
+.pills{display:flex;flex-wrap:wrap;gap:0.5rem}
+.pill{
+  font-family:'Raleway',sans-serif;font-size:0.7rem;font-weight:700;
+  letter-spacing:0.06em;text-transform:uppercase;
+  padding:0.4rem 0.85rem;border-radius:40px;
+  background:rgba(30,43,58,0.07);color:var(--text-dark);
+  border:0.5px solid rgba(30,43,58,0.18);
+}
+
+/* ── SERVICES ── */
+#services{background:var(--ink2)}
+.services-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;gap:2rem;flex-wrap:wrap}
+.services-top .section-title{color:#fff;margin-bottom:0;max-width:440px}
+.service-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.scard{
+  background:rgba(255,255,255,0.03);
+  border:0.5px solid rgba(255,255,255,0.08);
+  border-radius:var(--radius);padding:2.25rem 2rem;
+  display:flex;flex-direction:column;gap:1rem;
+  transition:background 0.3s,border-color 0.3s,transform 0.3s;
+  cursor:default;
+}
+.scard:hover{
+  background:rgba(126,184,247,0.06);
+  border-color:rgba(126,184,247,0.28);
+  transform:translateY(-3px);
+}
+.scard-num{
+  font-family:'Raleway',sans-serif;font-size:0.65rem;font-weight:800;
+  letter-spacing:0.18em;color:rgba(126,184,247,0.45);
+}
+.scard-title{
+  font-family:'Raleway',sans-serif;font-size:1.05rem;font-weight:700;color:#fff;
+}
+.scard-body{font-size:0.88rem;line-height:1.85;color:rgba(255,255,255,0.55)}
+.pricing-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:4rem;
+}
+.price-block{
+  background:rgba(126,184,247,0.06);border:0.5px solid rgba(126,184,247,0.2);
+  border-radius:var(--radius);padding:2rem;
+  display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;
+}
+.price-amt{
+  font-family:'Raleway',sans-serif;font-size:3rem;font-weight:200;color:var(--blue);
+  line-height:1;
+}
+.price-meta{display:flex;flex-direction:column;gap:0.2rem}
+.price-type{font-family:'Raleway',sans-serif;font-size:0.85rem;font-weight:700;color:#fff}
+.price-detail{font-family:'Raleway',sans-serif;font-size:0.72rem;color:rgba(255,255,255,0.35);letter-spacing:0.04em}
+.telehealth-note{
+  margin-top:1.5rem;text-align:center;
+  font-family:'Raleway',sans-serif;font-size:0.75rem;
+  color:rgba(255,255,255,0.28);letter-spacing:0.06em;
+}
+
+/* ── MODALITIES ── */
+#modalities{background:var(--cream);padding:5rem 2rem}
+.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--cream2);border-radius:var(--radius);overflow:hidden;margin-top:3rem}
+.mod-item{
+  background:var(--cream);padding:1.75rem 2rem;
+  font-family:'Raleway',sans-serif;font-size:0.85rem;font-weight:600;
+  color:var(--text-dark);
+  transition:background 0.2s;
+}
+.mod-item:hover{background:#fff}
+.mod-item span{display:block;font-size:0.65rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem}
+
+/* ── SPECIALTIES ── */
+#specialties{background:var(--ink);padding:5rem 2rem}
+.spec-header{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-bottom:3.5rem}
+.spec-header .section-title{color:#fff;margin-bottom:0}
+.spec-header p{color:rgba(255,255,255,0.5);line-height:1.8;font-size:0.92rem}
+.spec-tags{display:flex;flex-wrap:wrap;gap:0.75rem}
+.spec-tag{
+  font-family:'Raleway',sans-serif;font-size:0.78rem;font-weight:700;
+  letter-spacing:0.07em;padding:0.65rem 1.25rem;border-radius:40px;
+  background:rgba(126,184,247,0.08);color:rgba(255,255,255,0.75);
+  border:0.5px solid rgba(126,184,247,0.2);
+  transition:background 0.2s,color 0.2s,border-color 0.2s;
+}
+.spec-tag:hover{background:var(--blue);color:var(--ink);border-color:var(--blue)}
+
+/* ── CONTACT ── */
+#contact{background:var(--ink2);padding:6rem 2rem}
+.contact-grid{display:grid;grid-template-columns:5fr 7fr;gap:5rem;align-items:start}
+.contact-left .section-title{color:#fff;margin-bottom:1rem}
+.contact-left p{color:rgba(255,255,255,0.55);line-height:1.85;font-size:0.93rem;margin-bottom:2rem}
+.contact-details{display:flex;flex-direction:column;gap:0.6rem;margin-bottom:2.5rem}
+.contact-link{
+  color:var(--blue);text-decoration:none;
+  font-family:'Raleway',sans-serif;font-size:0.85rem;font-weight:600;
+  transition:color 0.2s;display:inline-flex;align-items:center;gap:0.5rem;
+}
+.contact-link::before{content:'→';font-size:0.7rem;opacity:0.6}
+.contact-link:hover{color:#fff}
+.register-note{
+  font-family:'Raleway',sans-serif;font-size:0.72rem;color:rgba(255,255,255,0.28);
+  margin-bottom:1rem;letter-spacing:0.04em;
+}
+
+/* form */
+.form-card{
+  background:rgba(255,255,255,0.03);
+  border:0.5px solid rgba(255,255,255,0.08);
+  border-radius:var(--radius);padding:2.5rem;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{margin-bottom:1.25rem;display:flex;flex-direction:column;gap:0.45rem}
+.fg label{
+  font-family:'Raleway',sans-serif;font-size:0.65rem;font-weight:800;
+  letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.35);
+}
+.fg input,.fg select,.fg textarea{
+  background:rgba(255,255,255,0.04);
+  border:0.5px solid rgba(255,255,255,0.1);
+  border-radius:8px;color:#fff;
+  font-family:'Lora',serif;font-size:0.9rem;
+  padding:0.8rem 1rem;width:100%;
+  transition:border-color 0.2s,background 0.2s;outline:none;
+  -webkit-appearance:none;
+}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,0.2)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{
+  border-color:rgba(126,184,247,0.45);
+  background:rgba(255,255,255,0.06);
+}
+.fg select option{background:#1a2235;color:#fff}
+.fg textarea{resize:vertical;min-height:110px}
+.submit-btn{
+  width:100%;background:var(--blue);color:var(--ink);border:none;cursor:pointer;
+  font-family:'Raleway',sans-serif;font-size:0.75rem;font-weight:800;
+  letter-spacing:0.14em;text-transform:uppercase;
+  padding:1.05rem;border-radius:40px;margin-top:0.5rem;
+  transition:opacity 0.2s,transform 0.15s;
+}
+.submit-btn:hover{opacity:0.88;transform:translateY(-1px)}
+.submit-btn:active{transform:translateY(0)}
+.submit-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.success-msg{
+  display:none;text-align:center;padding:3rem 1.5rem;
+}
+.success-icon{
+  width:52px;height:52px;border-radius:50%;
+  background:rgba(126,184,247,0.12);border:0.5px solid rgba(126,184,247,0.3);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;
+  font-size:1.2rem;color:var(--blue);
+}
+.success-msg h3{font-family:'Raleway',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:0.5rem}
+.success-msg p{font-size:0.9rem;color:rgba(255,255,255,0.5);line-height:1.7}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);
+  border-top:0.5px solid rgba(255,255,255,0.06);
+  padding:3rem 2rem;
+}
+.footer-inner{
+  max-width:var(--max);margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;
+}
+.footer-brand{font-family:'Ballet',cursive;color:var(--blue);font-size:1.3rem;text-decoration:none}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap}
+.footer-links a{
+  color:rgba(255,255,255,0.3);text-decoration:none;
+  font-family:'Raleway',sans-serif;font-size:0.72rem;font-weight:600;
+  letter-spacing:0.08em;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.footer-links a:hover{color:rgba(255,255,255,0.7)}
+.footer-copy{
+  font-family:'Raleway',sans-serif;font-size:0.68rem;
+  color:rgba(255,255,255,0.2);letter-spacing:0.04em;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:760px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .intro-strip-inner{grid-template-columns:1fr}
+  .intro-stat{border-right:none;border-bottom:0.5px solid var(--cream2)}
+  .intro-stat:last-child{border-bottom:none}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
+  .service-cards{grid-template-columns:1fr}
+  .pricing-row{grid-template-columns:1fr}
+  .mod-grid{grid-template-columns:1fr 1fr}
+  .spec-header{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  section{padding:4rem 1.25rem}
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:1rem}
+}
+@media(max-width:480px){
+  .mod-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-brand">Claire Nickell</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#modalities">Approach</a></li>
+      <li><a href="#specialties">Specialties</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="ham" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#modalities">Approach</a>
+    <a href="#specialties">Specialties</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Counseling & Psychotherapy</div>
+    <div class="hero-name">Claire Nickell</div>
+    <div class="hero-title">Individual &amp; Relational Counseling &nbsp;·&nbsp; P.L.L.C.</div>
+    <div class="hero-quote-wrap">
+      <p class="hero-quote">"People start to heal the moment they feel heard."</p>
+      <p class="hero-attr">— Cheryl Richardson</p>
+    </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-solid">Book a Consultation</a>
+      <a href="#about" class="btn-outline">Learn More</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- INTRO STRIP -->
+<div class="intro-strip">
+  <div class="intro-strip-inner">
+    <div class="intro-stat">
+      <div class="intro-stat-num">50 min</div>
+      <div class="intro-stat-label">Telehealth Sessions</div>
+    </div>
+    <div class="intro-stat">
+      <div class="intro-stat-num">6</div>
+      <div class="intro-stat-label">Therapy Modalities</div>
+    </div>
+    <div class="intro-stat">
+      <div class="intro-stat-num">M.S.</div>
+      <div class="intro-stat-label">Marriage &amp; Family Therapy</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="photo-frame">
+          <img src="assets/img/about.jpg" alt="Claire Nickell" onerror="this.style.display='none'"/>
+        </div>
+        <div class="photo-badge">
+          <div class="photo-badge-name">Claire Nickell</div>
+          <div class="photo-badge-cred">M.S. Marriage &amp; Family Therapy Associate</div>
+        </div>
+      </div>
+      <div class="about-body">
+        <span class="eyebrow">About</span>
+        <h2 class="section-title">A therapist who meets you where you are</h2>
+        <p>I'm passionate about empowering individuals and couples to regain control of their relationships and find peace and clarity in their lives. I grew up in Nova Scotia, Canada, and have always felt it to be my life purpose to help others thrive.</p>
+        <p>I graduated from the Marriage and Family Therapy program at the University of Kentucky, where I assisted individuals, couples, and families in healing from trauma, hurt, and misunderstanding — and together, we reclaimed the joy and vitality in their relationships.</p>
+        <p>Rather than focusing solely on psychology, I take a holistic approach — helping you examine all aspects of your life to bring about meaningful, lasting change. I adapt to where you are, guiding you collaboratively and adding insight as needed.</p>
+        <span class="modalities-label">Therapeutic Approaches</span>
+        <div class="pills">
+          <span class="pill">Emotionally Focused</span>
+          <span class="pill">Cognitive Behavioral</span>
+          <span class="pill">Narrative Therapy</span>
+          <span class="pill">Internal Family Systems</span>
+          <span class="pill">ACT</span>
+          <span class="pill">Solution-Focused</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-top">
+      <div>
+        <span class="eyebrow" style="color:rgba(126,184,247,0.6)">Services</span>
+        <h2 class="section-title" style="color:#fff">Who I work with</h2>
+      </div>
+      <a href="#contact" class="btn-outline">Get Started</a>
+    </div>
+    <div class="service-cards">
+      <div class="scard">
+        <div class="scard-num">01</div>
+        <div class="scard-title">Individual Therapy</div>
+        <div class="scard-body">If you're struggling with a mental health challenge, feel trapped in your life or relationships, or are looking to create growth and healing — therapy may be a great fit. I'd love to get to know you and see if my approach works for you.</div>
+      </div>
+      <div class="scard">
+        <div class="scard-num">02</div>
+        <div class="scard-title">Couples Therapy</div>
+        <div class="scard-body">Feeling stuck in your relationship? Wondering how to make things right after repeated attempts? I help couples identify unhealthy cycles, understand their motivations, and replace them with healthy, intimacy-promoting interactions.</div>
+      </div>
+      <div class="scard">
+        <div class="scard-num">03</div>
+        <div class="scard-title">Family Therapy</div>
+        <div class="scard-body">Psychotherapy can help families heal, establish better interaction patterns, and promote closeness. I specialize in helping families uncover underlying needs and fears, building real skills for lasting change.</div>
+      </div>
+    </div>
+    <div class="pricing-row">
+      <div class="price-block">
+        <div class="price-amt">$100</div>
+        <div class="price-meta">
+          <div class="price-type">Individual</div>
+          <div class="price-detail">per 50-minute session</div>
+        </div>
+      </div>
+      <div class="price-block">
+        <div class="price-amt">$120</div>
+        <div class="price-meta">
+          <div class="price-type">Couples &amp; Families</div>
+          <div class="price-detail">per 50-minute session</div>
+        </div>
+      </div>
+    </div>
+    <p class="telehealth-note">Telehealth sessions only &nbsp;·&nbsp; Insurance not accepted at this time</p>
+  </div>
+</section>
+
+<!-- MODALITIES -->
+<section id="modalities">
+  <div class="container">
+    <span class="eyebrow">Therapeutic Approach</span>
+    <h2 class="section-title" style="color:var(--text-dark);max-width:520px">Evidence-based modalities tailored to you</h2>
+    <div class="mod-grid">
+      <div class="mod-item"><span>01</span>Emotionally Focused Therapy</div>
+      <div class="mod-item"><span>02</span>Cognitive Behavioral Therapy</div>
+      <div class="mod-item"><span>03</span>Narrative Therapy</div>
+      <div class="mod-item"><span>04</span>Acceptance &amp; Commitment Therapy</div>
+      <div class="mod-item"><span>05</span>Internal Family Systems</div>
+      <div class="mod-item"><span>06</span>Solution-Focused Therapy</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTIES -->
+<section id="specialties">
+  <div class="container">
+    <div class="spec-header">
+      <div>
+        <span class="eyebrow" style="color:rgba(126,184,247,0.6)">Specialties</span>
+        <h2 class="section-title" style="color:#fff;margin-bottom:0">Areas of focus</h2>
+      </div>
+      <p>I work with a wide range of concerns. Whatever brings you here, you deserve a space where you feel genuinely understood.</p>
+    </div>
+    <div class="spec-tags">
+      <span class="spec-tag">Couples</span>
+      <span class="spec-tag">Anxiety</span>
+      <span class="spec-tag">Depression</span>
+      <span class="spec-tag">Trauma &amp; PTSD</span>
+      <span class="spec-tag">Life Transitions</span>
+      <span class="spec-tag">Relationship Issues</span>
+      <span class="spec-tag">Spirituality</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <span class="eyebrow" style="color:rgba(126,184,247,0.6)">Get in Touch</span>
+        <h2 class="section-title">Ready to take the first step?</h2>
+        <p>Fill out the form to request a 15-minute consultation or book your first session. I'll get back to you as soon as possible.</p>
+        <div class="contact-details">
+          <a href="mailto:relationships@clairenickellcounseling.com" class="contact-link">relationships@clairenickellcounseling.com</a>
+          <a href="tel:+15027837234" class="contact-link">(502) 783-7234</a>
+        </div>
+        <p class="register-note">Prefer to book directly?</p>
+        <a href="https://api.portal.therapyappointment.com/n/public/clientRegistration?therapistId=A65BA1CB00E04B0BA7B70EEE755A14E9" target="_blank" class="btn-solid" style="font-size:0.72rem">Register as a Client →</a>
+      </div>
+      <div>
+        <div class="form-card">
+          <form id="contactForm" action="https://formsubmit.co/92c098430d7d8be7007c75db956a0afe" method="POST">
+            <div class="form-row">
+              <div class="fg">
+                <label for="fname">First name</label>
+                <input type="text" id="fname" name="firstname" placeholder="Jane"/>
+              </div>
+              <div class="fg">
+                <label for="lname">Last name</label>
+                <input type="text" id="lname" name="lastname" placeholder="Smith"/>
+              </div>
+            </div>
+            <div class="fg">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" placeholder="you@email.com"/>
+            </div>
+            <div class="fg">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000"/>
+            </div>
+            <div class="fg">
+              <label for="method">I'd like to book a</label>
+              <select id="method" name="method">
+                <option value="15-min consult">15-minute consultation</option>
+                <option value="50-min session">50-minute session</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="subject">What brings you here?</label>
+              <textarea id="subject" name="subject" placeholder="Share as much or as little as you'd like…"></textarea>
+            </div>
+            <button type="submit" class="submit-btn" id="submitBtn">Send Message</button>
+          </form>
+          <div class="success-msg" id="successMsg">
+            <div class="success-icon">✓</div>
+            <h3>Message received</h3>
+            <p>Thank you for reaching out. Claire will be in touch with you shortly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <a href="#home" class="footer-brand">Claire Nickell</a>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#modalities">Approach</a>
+      <a href="#specialties">Specialties</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">© clairenickellcounseling.com</div>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, {passive:true});
+
+const ham = document.getElementById('ham');
+const menu = document.getElementById('mobileMenu');
+ham.addEventListener('click', () => {
+  const open = menu.style.display === 'flex';
+  menu.style.display = open ? 'none' : 'flex';
+});
+menu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => { menu.style.display = 'none'; });
+});
+
+const form = document.getElementById('contactForm');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+  try {
+    await fetch(form.action, {
+      method:'POST',
+      body:new FormData(form),
+      headers:{'Accept':'application/json'}
+    });
+  } catch(_) {}
+  form.style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+});
+</script>
+</body>
+</html>
